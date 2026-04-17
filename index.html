@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeAI - Make Your Dream Resume</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+  <div class="main-container">
+    <header>
+      <h1><span class="gradient-text">ResumeAI</span> ✨</h1>
+      <p>Build a Resume That Gets You Hired</p>
+    </header>
+
+    <div class="content">
+
+      <!-- FORM SECTION - Now with all your sections -->
+      <div class="form-card">
+        <h2>✍️ Fill Your Details</h2>
+
+        <input type="text" id="name" placeholder="Full Name" oninput="updatePreview()">
+        <input type="text" id="title" placeholder="Job Title (e.g. Software Engineer)" oninput="updatePreview()">
+
+        <div class="row">
+          <input type="email" id="email" placeholder="Email" oninput="updatePreview()">
+          <input type="text" id="phone" placeholder="Phone" oninput="updatePreview()">
+        </div>
+
+        <input type="text" id="location" placeholder="Location" oninput="updatePreview()">
+
+        <!-- Profile -->
+        <h3>PROFILE</h3>
+        <textarea id="profile" rows="3" placeholder="Write your professional summary..." oninput="updatePreview()"></textarea>
+
+        <!-- Education -->
+        <h3>EDUCATION</h3>
+        <textarea id="education" rows="4" placeholder="One entry per line&#10;e.g.&#10;Bachelor of IT 2023-2027&#10;Wardiere University - GPA 8.17" oninput="updatePreview()"></textarea>
+
+        <!-- Projects -->
+        <h3>PROJECTS</h3>
+        <textarea id="projects" rows="5" placeholder="One project per block&#10;e.g.&#10;Solar Pure&#10;Description...&#10;Technologies: ESP32, IoT" oninput="updatePreview()"></textarea>
+
+        <!-- Technical Skills -->
+        <h3>TECHNICAL SKILLS</h3>
+        <input type="text" id="techSkills" placeholder="Python, Java, SQL, IoT, Figma..." oninput="updatePreview()">
+
+        <!-- Soft Skills -->
+        <h3>SOFT SKILLS</h3>
+        <input type="text" id="softSkills" placeholder="Teamwork, Leadership, Communication..." oninput="updatePreview()">
+
+        <!-- Certifications -->
+        <h3>CERTIFICATIONS</h3>
+        <textarea id="certifications" rows="3" placeholder="One certification per line" oninput="updatePreview()"></textarea>
+
+        <!-- Publications -->
+        <h3>PUBLICATIONS</h3>
+        <textarea id="publications" rows="2" placeholder="Your publication / patent details" oninput="updatePreview()"></textarea>
+
+        <!-- Languages -->
+        <h3>LANGUAGES</h3>
+        <input type="text" id="languages" placeholder="Tamil, English" oninput="updatePreview()">
+
+        <!-- Links -->
+        <h3>LINKS</h3>
+        <input type="text" id="github" placeholder="GitHub URL" oninput="updatePreview()">
+        <input type="text" id="linkedin" placeholder="LinkedIn URL" oninput="updatePreview()">
+
+        <div class="btn-group">
+          <button onclick="suggestWithAI()" class="ai-btn">
+            <i class="fas fa-magic"></i> Get AI Suggestions
+          </button>
+          <button onclick="downloadPDF()" class="download-btn">
+            <i class="fas fa-download"></i> Download PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- PREVIEW SECTION - Full professional resume -->
+      <div class="preview-card">
+        <h2>👀 Live Preview</h2>
+        <div id="resume-preview" class="resume">
+
+          <div class="resume-header">
+            <h1 id="prev-name">Your Name</h1>
+            <p id="prev-title" class="title">Your Job Title</p>
+            <p id="prev-contact" class="contact-info"></p>
+          </div>
+
+          <div class="section">
+            <h3>PROFILE</h3>
+            <p id="prev-profile">Your profile summary will appear here...</p>
+          </div>
+
+          <div class="section">
+            <h3>EDUCATION</h3>
+            <p id="prev-education" class="multi-line"></p>
+          </div>
+
+          <div class="section">
+            <h3>PROJECTS</h3>
+            <p id="prev-projects" class="multi-line"></p>
+          </div>
+
+          <div class="section">
+            <h3>TECHNICAL SKILLS</h3>
+            <p id="prev-techSkills" class="skills"></p>
+          </div>
+
+          <div class="section">
+            <h3>SOFT SKILLS</h3>
+            <p id="prev-softSkills" class="skills"></p>
+          </div>
+
+          <div class="section">
+            <h3>CERTIFICATIONS</h3>
+            <p id="prev-certifications" class="multi-line"></p>
+          </div>
+
+          <div class="section">
+            <h3>PUBLICATIONS</h3>
+            <p id="prev-publications"></p>
+          </div>
+
+          <div class="section">
+            <h3>LANGUAGES</h3>
+            <p id="prev-languages" class="skills"></p>
+          </div>
+
+          <div class="section">
+            <h3>LINKS</h3>
+            <p id="prev-links"></p>
+          </div>
+
+          <div class="section">
+            <h3>DECLARATION</h3>
+            <p>I confirm that the information provided in this resume is true and accurate to the best of my knowledge.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
